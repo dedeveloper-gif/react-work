@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Smart School Learning and National Examination Revision Platform
 
-## Getting Started
+**Student:** [Your full name]
+**Class:** [Your class]
+**Module:** React Development with Next.js (L5 SOD Vacation Innovation Challenge)
+**Repository:** https://github.com/dedeveloper-gif/react-work
 
-First, run the development server:
+## Overview
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+A web application built with Next.js, React, TypeScript and Tailwind CSS that helps students revise for national examinations. Students can browse subjects, read learning topics, search practice questions, take interactive quizzes with automatic marking, and track their progress.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Home page with navigation
+- Subjects page displaying subject cards
+- Dynamic subject pages (`/subjects/[id]`) with at least three learning topics per subject
+- Practice questions page with search and subject filtering
+- Interactive quiz with answer selection, automatic marking and percentage score
+- Progress tracking stored in the browser (`localStorage`)
+- Responsive layout for phones, tablets and computers
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Technologies Used
 
-## Learn More
+- Next.js (App Router)
+- React
+- TypeScript
+- Tailwind CSS
+- localStorage for progress persistence
 
-To learn more about Next.js, take a look at the following resources:
+## Project Structure
+app/
+page.tsx Home page
+subjects/page.tsx Subjects list
+subjects/[id]/page.tsx Dynamic subject page
+practice/page.tsx Practice questions with search and filter
+quiz/page.tsx Interactive quiz
+progress/page.tsx Progress dashboard
+components/
+Navbar.tsx
+SubjectCard.tsx
+QuestionCard.tsx
+Quiz.tsx
+data/
+subjects.ts Subjects and learning topics
+questions.ts Practice question bank
+utils/
+progress.ts Save/read quiz results from localStorage
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## How to Run the Project
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Clone the repository:
+git clone https://github.com/dedeveloper-gif/react-work.git 
+# through this github link and remember to install all dependencies
 
-## Deploy on Vercel
+## Data Source
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The practice questions and learning topics in this project are original study material written for revision. They are not official national examination questions.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Screenshots
+
+will be in the public folder 
+
+## Author
+
+[RUGWIRO HIRWA ALDO AMI TRESOR] — [L5SODA ]
+World Mission High School
