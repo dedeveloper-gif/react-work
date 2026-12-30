@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { subjects } from "../../../data/subjects";
 
@@ -7,9 +8,7 @@ type SubjectPageProps = {
   }>;
 };
 
-export default async function SubjectPage({
-  params
-}: SubjectPageProps) {
+async function SubjectContent({ params }: SubjectPageProps) {
 
   const { id } = await params;
 
@@ -60,5 +59,12 @@ export default async function SubjectPage({
       </div>
 
     </main>
+  );
+}
+export default function SubjectPage({ params }: SubjectPageProps) {
+  return (
+    <Suspense fallback={<p className="p-8">Loading subject...</p>}>
+      <SubjectContent params={params} />
+    </Suspense>
   );
 }
