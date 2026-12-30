@@ -22,6 +22,9 @@ export default function Navbar() {
         <Link href="/dashboard">Dashboard</Link>
 
         <Link href="/login">Login</Link>
+        <Link href="/progress" className="hover:text-blue-600">
+  Progress
+</Link>
 
       </div>
     </nav>

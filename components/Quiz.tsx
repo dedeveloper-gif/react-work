@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { PracticeQuestion } from "../data/questions";
-
+import { saveQuizResult } from "../utils/progress";
 type QuizProps = {
   questions: PracticeQuestion[];
   subjectName: string;
@@ -25,13 +25,22 @@ export default function Quiz({ questions, subjectName }: QuizProps) {
   }
 
   function handleNext() {
-    if (currentIndex + 1 < questions.length) {
-      setCurrentIndex(currentIndex + 1);
-      setSelectedAnswer(null);
-    } else {
-      setFinished(true);
-    }
+  if (currentIndex + 1 < questions.length) {
+    setCurrentIndex(currentIndex + 1);
+    setSelectedAnswer(null);
+  } else {
+    const percentage = Math.round((score / questions.length) * 100);
+    saveQuizResult({
+      subject: subjectName.toLowerCase().replace(/\s+/g, "-"),
+      subjectName,
+      score,
+      total: questions.length,
+      percentage,
+      date: new Date().toISOString(),
+    });
+    setFinished(true);
   }
+}
 
   if (finished) {
     const percentage = Math.round((score / questions.length) * 100);
